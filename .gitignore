@@ -1,0 +1,3 @@
+# The grabber is checked out here at CI time; never commit it.
+.epg-tool/
+node_modules/

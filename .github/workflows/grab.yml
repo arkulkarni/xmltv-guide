@@ -1,0 +1,88 @@
+name: Grab EPG
+
+# Runs the iptv-org/epg grabber against channels.xml and publishes guide.xml
+# back into this repo. Everything is self-contained and public, so it uses the
+# default GITHUB_TOKEN (no PAT/secret) and runs on free, unmetered public-repo
+# minutes.
+
+on:
+  schedule:
+    # GitHub cron is UTC and does NOT observe DST. Times below are pinned for
+    # Seattle PST (UTC-8); when Seattle switches to PDT (UTC-7) they land one
+    # hour later (06:00 / 17:00 local) — a once-a-year drift, not worth automating.
+    - cron: '0 13 * * *'   # 05:00 PST — morning refresh of the forward window
+    - cron: '0 0 * * *'    # 16:00 PST — late-afternoon, catch same-day corrections
+  workflow_dispatch: {}     # allow manual runs
+
+permissions:
+  contents: write           # push the refreshed guide back to this repo
+
+concurrency:
+  group: grab-epg
+  cancel-in-progress: false
+
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+
+      - name: Checkout iptv-org/epg grabber
+        uses: actions/checkout@v4
+        with:
+          repository: iptv-org/epg
+          path: .epg-tool
+          # Tracks upstream HEAD so site-scraper fixes land automatically; the
+          # sanity-check step below guards against a broken grab being published.
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'          # grabber requires Node >= 18.18
+          cache: npm
+          cache-dependency-path: .epg-tool/package-lock.json
+
+      - name: Install grabber deps
+        working-directory: .epg-tool
+        run: npm ci
+
+      - name: Grab guide (3 days)
+        working-directory: .epg-tool
+        run: |
+          npm run grab -- \
+            --channels="$GITHUB_WORKSPACE/channels.xml" \
+            --output="$GITHUB_WORKSPACE/guide.xml" \
+            --gzip \
+            --days=3 \
+            --maxConnections=5
+
+      - name: Sanity-check output
+        run: |
+          python3 - <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          from collections import Counter
+          root = ET.parse("guide.xml").getroot()
+          chans = [c.get("id") for c in root.findall("channel")]
+          progs = root.findall("programme")
+          by = Counter(p.get("channel") for p in progs)
+          print(f"channels={len(chans)} programmes={len(progs)}")
+          if len(progs) == 0:
+              print("::error::guide.xml has zero programmes — refusing to publish")
+              sys.exit(1)
+          for c in chans:
+              if by.get(c, 0) == 0:
+                  print(f"::warning::channel '{c}' returned 0 programmes (check its site_id)")
+          PY
+
+      - name: Commit & publish if changed
+        run: |
+          git config user.name "epg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guide.xml guide.xml.gz
+          if git diff --staged --quiet; then
+            echo "No change in guide output — nothing to publish."
+          else
+            git commit -m "chore: refresh EPG $(date -u +%FT%TZ)"
+            git push
+          fi

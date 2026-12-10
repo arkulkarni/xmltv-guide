@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IPTV Ultra — supplementary EPG fill for frequently-used channels.
+
+  Purpose: the MAG portal's own guide is ~58% covered and sometimes mis-mapped
+  (e.g. ESPN 4K points at a defunct UK source). This is a CURATED list — just the
+  channels we watch, not all 6k — grabbed from iptv-org/epg's public guide sites.
+
+  How to run (produces an XMLTV file) and how the output maps back onto our MAG
+  channels: see tools/epg/README.md (kept there because an XML comment can't hold
+  the command's double-dash flags).
+
+  site_id verified against iptv-org/epg master on 2026-12-09.
+    - directv.com  : working, national cable feeds (ESPN family, Willow). site_id = UUID.
+    - tvpassport.com: working, US local affiliates by call sign. site_id = slug/<num>.
+    - NOTE: tvtv.us is currently BROKEN upstream — do not use it.
+  xmltv_id below is OUR chosen id (what lands in the output); we map MAG channel -> this id
+  on our side via the canonical brand/reference join. Change the ids to taste.
+-->
+<channels>
+  <!-- ===== Sports: national cable, via the DirecTV grabber ===== -->
+  <channel site="directv.com" lang="en" xmltv_id="ESPN.us"         site_id="d1f76753-8507-4df5-bdeb-77ce20690d9d">ESPN HD</channel>
+  <channel site="directv.com" lang="en" xmltv_id="ESPN2.us"        site_id="fa09c7bf-b0bd-4976-9bab-c7e2c5021ade">ESPN2 HD</channel>
+  <channel site="directv.com" lang="en" xmltv_id="ESPNU.us"        site_id="78a8f90a-df4f-4fcf-be56-df27539c5ac4">ESPNU HD</channel>
+
+  <!-- ===== Cricket ===== -->
+  <channel site="directv.com" lang="en" xmltv_id="Willow.us"       site_id="c17cd3d2-0549-44f3-845b-0f39eb194ce4">Willow HD</channel>
+  <channel site="directv.com" lang="en" xmltv_id="WillowSports.us" site_id="90a0ccfd-61b9-4904-999a-c97a9befe3cc">Willow Sports</channel>
+
+  <!-- ===== Seattle locals, via the tvpassport grabber (HD feeds) ===== -->
+  <channel site="tvpassport.com" lang="en" xmltv_id="KING.us" site_id="nbc-king-seattle-wa-hd/2831">NBC (KING) Seattle, WA HD</channel>
+  <channel site="tvpassport.com" lang="en" xmltv_id="KOMO.us" site_id="abc-komo-seattle-wa-hd/2829">ABC (KOMO) Seattle, WA HD</channel>
+  <channel site="tvpassport.com" lang="en" xmltv_id="KCPQ.us" site_id="fox-kcpq-tacoma-wa-hd/32825">FOX (KCPQ) Tacoma, WA HD</channel>
+  <channel site="tvpassport.com" lang="en" xmltv_id="KIRO.us" site_id="cbs-kiro-seattle-wa-hd/2830">CBS (KIRO) Seattle, WA HD</channel>
+
+  <!-- ===== TODO: Astro Cricket =====
+       Not carried by the US grabbers (directv/tvpassport). It's a Malaysian Astro channel.
+       Options: check iptv-org for a Malaysian guide site (e.g. a sat.tv / astro source), or
+       rely on Willow + the ESPN cricket schedule, which we already have. Left unmapped for now.
+  -->
+</channels>
