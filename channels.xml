@@ -30,7 +30,22 @@
   <channel site="directv.com" lang="en" xmltv_id="Willow.us"       site_id="c17cd3d2-0549-44f3-845b-0f39eb194ce4">Willow HD</channel>
   <channel site="directv.com" lang="en" xmltv_id="WillowSports.us" site_id="90a0ccfd-61b9-4904-999a-c97a9befe3cc">Willow Sports</channel>
   <channel site="directv.com" lang="en" xmltv_id="Willow2.us"      site_id="42fb56a2-5a5a-456c-8846-71f0941d0ea5">Willow 2</channel>
-  <channel site="streamingtvguides.com" lang="en" xmltv_id="WillowXtra.us" site_id="WILXTRA">Willow Xtra</channel>
+  <channel site="epgshare01.online" lang="en" xmltv_id="WillowXtra.us" site_id="US1#Willow.Xtra.us">Willow Xtra</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="StarSports1HD.in" site_id="78">Star Sports 1 HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="StarSports1HindiHD.in" site_id="24">Star Sports 1 Hindi HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="StarSports2HD.in" site_id="235">Star Sports 2 HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="StarSportsSelect1HD.in" site_id="246">Star Sports Select 1 HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="StarSportsSelect2HD.in" site_id="463">Star Sports Select 2 HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="StarSports1Kannada.in" site_id="690">Star Sports 1 Kannada</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="SonySportsTen4Tamil.in" site_id="914">SONY SPORTS TEN 4 Tamil</channel>
+  <channel site="dishtv.in" lang="en" xmltv_id="TrialDishStarSports1HD.in" site_id="143837">Star Sports 1 HD</channel>
+  <channel site="mewatch.sg" lang="en" xmltv_id="HubSports4.sg" site_id="572422">Hub Sports 4 HD</channel>
+  <channel site="mewatch.sg" lang="en" xmltv_id="HubSports5.sg" site_id="572416">Hub Sports 5 HD</channel>
+  <channel site="epgshare01.online" lang="en" xmltv_id="PTVSports.pk" site_id="PK1#PTV.Sports.pk">PTV Sports</channel>
+  <channel site="epgshare01.online" lang="en" xmltv_id="FlowSports.jm" site_id="JM1#Flow.Sports.jm">Flow Sports</channel>
+  <channel site="epgshare01.online" lang="en" xmltv_id="TrialShareSportsMax.jm" site_id="JM1#SPORTSMAX.jm">SPORTSMAX</channel>
+  <channel site="tvpassport.com" lang="en" xmltv_id="SportsMax.jm" site_id="sportsmax/9959">Sportsmax</channel>
+  <channel site="tvpassport.com" lang="en" xmltv_id="ATNCricketPlus.ca" site_id="atn--cricket-plus/13695">ATN - Cricket Plus</channel>
 
   <!-- ===== Seattle locals, via the tvpassport grabber (HD feeds) ===== -->
   <channel site="tvpassport.com" lang="en" xmltv_id="KING.us" site_id="nbc-king-seattle-wa-hd/2831">NBC (KING) Seattle, WA HD</channel>
