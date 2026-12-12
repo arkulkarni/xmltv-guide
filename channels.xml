@@ -28,6 +28,9 @@
        All Willow feeds share one provider EPG key, so the single willow.us binding covers the group; the
        WillowSports.us row was dropped because nothing binds it (its grabbed schedule was never consumed). -->
   <channel site="directv.com" lang="en" xmltv_id="Willow.us"       site_id="c17cd3d2-0549-44f3-845b-0f39eb194ce4">Willow HD</channel>
+  <channel site="directv.com" lang="en" xmltv_id="WillowSports.us" site_id="90a0ccfd-61b9-4904-999a-c97a9befe3cc">Willow Sports</channel>
+  <channel site="directv.com" lang="en" xmltv_id="Willow2.us"      site_id="42fb56a2-5a5a-456c-8846-71f0941d0ea5">Willow 2</channel>
+  <channel site="streamingtvguides.com" lang="en" xmltv_id="WillowXtra.us" site_id="WILXTRA">Willow Xtra</channel>
 
   <!-- ===== Seattle locals, via the tvpassport grabber (HD feeds) ===== -->
   <channel site="tvpassport.com" lang="en" xmltv_id="KING.us" site_id="nbc-king-seattle-wa-hd/2831">NBC (KING) Seattle, WA HD</channel>
