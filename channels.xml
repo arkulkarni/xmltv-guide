@@ -13,6 +13,7 @@
   site_id verified against iptv-org/epg master on 2026-12-09.
     - directv.com  : working, national cable feeds (ESPN family, Willow). site_id = UUID.
     - tvpassport.com: working, US local affiliates by call sign. site_id = slug/<num>.
+    - content.astro.com.my: Malaysian Astro channels. site_id = number.
     - NOTE: tvtv.us is currently BROKEN upstream — do not use it.
   xmltv_id below is OUR chosen id (what lands in the output); we map MAG channel -> this id
   on our side via the canonical brand/reference join. Change the ids to taste.
@@ -46,9 +47,10 @@
   <channel site="directv.com" lang="en" xmltv_id="nickelodeon.us"      site_id="18ee6c13-d93a-4f79-bd02-21bd18b052a3">Nickelodeon East</channel>
   <channel site="directv.com" lang="en" xmltv_id="cbssportsnetwork.us" site_id="2945210e-6289-4402-be3a-6704b027ec50">CBS Sports Network</channel>
 
-  <!-- ===== TODO: Astro Cricket =====
-       Not carried by the US grabbers (directv/tvpassport). It's a Malaysian Astro channel.
-       Options: check iptv-org for a Malaysian guide site (e.g. a sat.tv / astro source), or
-       rely on Willow + the ESPN cricket schedule, which we already have. Left unmapped for now.
-  -->
+  <!-- ===== Malaysian Astro sports, via the Astro grabber (content.astro.com.my) =====
+       The provider lists these channels but serves no guide rows for them at all. Only channels whose name
+       matches an Astro listing exactly are grabbed; the provider's "Astro SuperSports 2/3/4" have no certain
+       present-day equivalent, so they are left unmapped rather than guessed. -->
+  <channel site="content.astro.com.my" lang="ms" xmltv_id="AstroCricket.my"  site_id="197">Astro Cricket</channel>
+  <channel site="content.astro.com.my" lang="ms" xmltv_id="AstroFootball.my" site_id="539">Astro Football</channel>
 </channels>
