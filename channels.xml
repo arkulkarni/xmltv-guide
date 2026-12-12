@@ -48,9 +48,9 @@
   <channel site="directv.com" lang="en" xmltv_id="cbssportsnetwork.us" site_id="2945210e-6289-4402-be3a-6704b027ec50">CBS Sports Network</channel>
 
   <!-- ===== Malaysian Astro sports, via the Astro grabber (content.astro.com.my) =====
-       The provider lists these channels but serves no guide rows for them at all. Only channels whose name
-       matches an Astro listing exactly are grabbed; the provider's "Astro SuperSports 2/3/4" have no certain
-       present-day equivalent, so they are left unmapped rather than guessed. -->
-  <channel site="content.astro.com.my" lang="ms" xmltv_id="AstroCricket.my"  site_id="197">Astro Cricket</channel>
+       The provider lists these channels but serves no guide rows for them at all. Only a channel whose name
+       matches a live Astro listing exactly is grabbed. Not grabbed: Astro Cricket (site_id 197 returns 0
+       programmes and Astro's own channel list no longer carries it, checked 2026-12-11) and the provider's
+       "Astro SuperSports 2/3/4" (no certain present-day equivalent, so left unmapped rather than guessed). -->
   <channel site="content.astro.com.my" lang="ms" xmltv_id="AstroFootball.my" site_id="539">Astro Football</channel>
 </channels>
