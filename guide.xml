@@ -11,7 +11,6 @@
 <channel id="foodnetwork.us"><display-name>Food Network</display-name></channel>
 <channel id="nickelodeon.us"><display-name>Nickelodeon East</display-name></channel>
 <channel id="cbssportsnetwork.us"><display-name>CBS Sports Network</display-name></channel>
-<channel id="AstroCricket.my"><display-name>Astro Cricket</display-name><icon src="https://i.imgur.com/miyMp5p.png"/></channel>
 <channel id="AstroFootball.my"><display-name>Astro Football</display-name><icon src="https://i.imgur.com/BZZyglC.png"/></channel>
 <programme start="20261211160000 +0000" stop="20261211180000 +0000" channel="AstroFootball.my"><title lang="ms">AFC Elite: Al Hilal vs Al Ain</title><desc lang="ms">AFC Champions League Elite 2026/27: MD6: Al Hilal SFC vs Al Ain FC, from Kingdom Arena, Riyadh, Saudi Arabia.</desc><rating system="LPF"><value>U</value></rating><image>https://s3-ap-southeast-1.amazonaws.com/ams-astro/production/images/KZPBY.jpg</image></programme>
 <programme start="20261211180000 +0000" stop="20261211190000 +0000" channel="AstroFootball.my"><title lang="ms">Dutch League 2026/27: Highlights Rd15</title><desc lang="ms">Highlights of all the matches during the week, including players and managers interviews.</desc><rating system="LPF"><value>U</value></rating><image>https://s3-ap-southeast-1.amazonaws.com/ams-astro/production/images/KXYYG.jpg</image></programme>
